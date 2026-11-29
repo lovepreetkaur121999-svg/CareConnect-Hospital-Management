@@ -1,225 +1,301 @@
 
-/* CareConnect - Hospital Management System */
-
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    background-color: #f0f5f8;
-    color: #263746;
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f0f5f9;
+    color: #243746;
 }
 
-/* Header */
+/* Hospital Header */
 
 header {
-    background: linear-gradient(135deg, #087e8b, #075c68);
-    color: white;
+    background: linear-gradient(120deg, #ffffff, #e4f5f5);
     padding: 25px 35px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    margin-left: 240px;
+    border-bottom: 1px solid #dce5ec;
 }
 
 header h1 {
-    font-size: 30px;
-    letter-spacing: 1px;
+    color: #086b78;
+    font-size: 32px;
+    margin: 0 0 5px;
+    letter-spacing: 0.5px;
 }
 
 header p {
-    margin-top: 6px;
+    color: #64748b;
+    margin: 0;
     font-size: 14px;
-    opacity: 0.9;
 }
 
-/* Navigation Bar */
+/* Sidebar Navigation */
 
 nav {
-    background-color: #064e58;
-    padding: 17px 35px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 28px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    background: #103e4b;
+    padding: 25px 15px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+nav::before {
+    content: "CARECONNECT";
+    display: block;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 15px 10px 35px;
+    letter-spacing: 1px;
 }
 
 nav a {
-    color: white;
+    display: block;
+    color: #dceef2;
     text-decoration: none;
+    padding: 15px 18px;
+    margin-bottom: 8px;
+    border-radius: 8px;
     font-size: 14px;
     font-weight: 600;
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
 nav a:hover {
-    color: #a7f3e8;
+    background: #087e8b;
+    color: white;
+    transform: translateX(3px);
 }
 
 /* Main Content */
 
 main {
-    max-width: 1250px;
-    margin: auto;
-    padding: 35px;
+    margin-left: 240px;
+    padding: 30px;
+    width: calc(100% - 240px);
+    max-width: none;
 }
 
-.welcome {
-    margin-bottom: 30px;
+h2 {
+    color: #103e4b;
+    margin-top: 0;
 }
 
-.welcome h2 {
-    font-size: 27px;
-    color: #173c4a;
-    margin-bottom: 8px;
-}
-
-.welcome p {
-    color: #718096;
+p {
+    color: #64748b;
+    line-height: 1.6;
 }
 
 /* Dashboard Cards */
 
-.cards {
+.cards,
+.dashboard-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
+    margin: 25px 0;
 }
 
 .card {
     background: white;
-    padding: 28px;
-    border-radius: 13px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border-radius: 14px;
+    padding: 25px;
     border-left: 5px solid #087e8b;
-    transition: transform 0.3s;
+    box-shadow: 0 4px 18px rgba(16, 62, 75, 0.07);
+    transition: 0.2s;
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
 }
 
 .card h3 {
-    color: #718096;
+    color: #64748b;
     font-size: 15px;
-    margin-bottom: 16px;
 }
 
-.card h2 {
+#patientCount,
+#doctorCount,
+#appointmentCount {
     color: #087e8b;
-    font-size: 34px;
+    font-size: 36px;
+    font-weight: bold;
+    margin: 12px 0;
 }
 
 /* Management Sections */
 
 .section {
     background: white;
-    margin-top: 30px;
     padding: 28px;
-    border-radius: 13px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin: 28px 0;
+    border-radius: 14px;
+    border: 1px solid #e0e8ef;
+    box-shadow: 0 4px 18px rgba(16, 62, 75, 0.05);
+    overflow-x: auto;
+    scroll-margin-top: 25px;
 }
 
 .section h2 {
-    color: #173c4a;
-    font-size: 22px;
-    margin-bottom: 12px;
+    font-size: 23px;
+    margin-bottom: 10px;
 }
 
 .section p {
-    color: #718096;
-    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Input Forms */
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin: 14px 0 7px;
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #243746;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #087e8b;
+    box-shadow: 0 0 0 3px rgba(8, 126, 139, 0.1);
 }
 
 /* Buttons */
 
 button {
-    background-color: #087e8b;
+    background: #087e8b;
     color: white;
     border: none;
-    padding: 12px 22px;
-    border-radius: 7px;
-    cursor: pointer;
+    border-radius: 8px;
+    padding: 13px 22px;
     font-size: 14px;
     font-weight: 600;
-    margin-top: 18px;
-    transition: 0.3s;
+    cursor: pointer;
+    margin: 8px 5px 8px 0;
+    transition: 0.2s;
 }
 
 button:hover {
-    background-color: #064e58;
-    box-shadow: 0 4px 10px rgba(8,126,139,0.2);
+    background: #065b66;
+    transform: translateY(-2px);
 }
 
-/* Patient Table */
+/* Data Tables */
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 22px;
-    overflow: hidden;
-}
-
-th, td {
-    padding: 15px;
-    text-align: left;
-    border-bottom: 1px solid #e5edf0;
+    margin-top: 24px;
+    font-size: 14px;
 }
 
 th {
-    background-color: #e6f4f5;
-    color: #075c68;
-    font-size: 14px;
+    background: #e5f2f4;
+    color: #075b68;
+    padding: 15px;
+    text-align: left;
+    white-space: nowrap;
 }
 
 td {
-    font-size: 14px;
-    color: #475569;
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8fafc;
 }
 
 tbody tr:hover {
-    background-color: #f5fafb;
+    background: #edf7f8;
+}
+
+/* Report Download Section */
+
+#reports button {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    text-align: left;
+    margin-bottom: 12px;
 }
 
 /* Footer */
 
 footer {
-    text-align: center;
+    margin-left: 240px;
     padding: 25px;
-    margin-top: 30px;
-    color: #718096;
+    text-align: center;
+    color: #64748b;
     font-size: 13px;
 }
 
-/* Mobile Responsive Design */
+/* Responsive Design */
 
-@media (max-width: 700px) {
-
-    main {
-        padding: 18px;
-    }
-
-    header {
-        padding: 20px;
-    }
+@media (max-width: 850px) {
 
     nav {
-        padding: 15px;
-        gap: 15px;
+        position: relative;
+        width: 100%;
+        height: auto;
     }
 
-    .cards {
+    nav a {
+        display: inline-block;
+        padding: 10px;
+    }
+
+    nav::before {
+        padding-bottom: 15px;
+    }
+
+    header,
+    main,
+    footer {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .cards,
+    .dashboard-cards {
         grid-template-columns: 1fr;
     }
 
     .section {
         padding: 18px;
-        overflow-x: auto;
     }
-
-    table {
-        min-width: 450px;
-    }
-}
-body {
-    background-color: pink !important;
 }

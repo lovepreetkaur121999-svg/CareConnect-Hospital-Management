@@ -34,9 +34,355 @@ public:
     }
 };
 
+class Doctor : public Person
+{
+private:
+    string id;
+    string specialization;
+
+public:
+    Doctor(string i, string n, string s)
+    {
+        id = i;
+        name = n;
+        specialization = s;
+    }
+
+    string record()
+    {
+        return id + "|" + name + "|" + specialization;
+    }
+};
+    
+class Appointment
+{
+private:
+    string id;
+    string patientName;
+    string doctorName;
+    string date;
+    string time;
+
+public:
+    Appointment(string i, string p, string d,
+                string dt, string t)
+    {
+        id = i;
+        patientName = p;
+        doctorName = d;
+        date = dt;
+        time = t;
+    }
+
+    string record()
+    {
+        return id + "|" + patientName + "|" +
+               doctorName + "|" + date + "|" + time;
+    }
+};
+
+class Bill
+{
+private:
+    string id;
+    string patientName;
+
+    double consultationFee;
+    double testCharges;
+    double medicineCharges;
+
+public:
+    Bill(string i, string p, double c,
+         double t, double m)
+    {
+        id = i;
+        patientName = p;
+        consultationFee = c;
+        testCharges = t;
+        medicineCharges = m;
+    }
+
+    double calculateTotal()
+    {
+        return consultationFee +
+               testCharges +
+               medicineCharges;
+    }
+
+    string record()
+    {
+        stringstream ss;
+
+        ss << id << "|"
+           << patientName << "|"
+           << consultationFee << "|"
+           << testCharges << "|"
+           << medicineCharges << "|"
+           << calculateTotal();
+
+        return ss.str();
+    }
+};
+
+class MedicalRecord
+{
+private:
+    string id;
+    string patientName;
+    string diagnosis;
+    string treatment;
+    string medicines;
+
+public:
+    MedicalRecord(string i, string p,
+                  string d, string t, string m)
+    {
+        id = i;
+        patientName = p;
+        diagnosis = d;
+        treatment = t;
+        medicines = m;
+    }
+
+    string record()
+    {
+        return id + "|" +
+               patientName + "|" +
+               diagnosis + "|" +
+               treatment + "|" +
+               medicines;
+    }
+};
+
+
 class Hospital
 {
 public:
+	
+string getDoctors()
+{
+    ifstream file("web_doctors.txt");
+    string line, result;
+
+    while (getline(file, line))
+    {
+        result += line + "\n";
+    }
+
+    return result;
+}
+
+bool addDoctor(string name, string specialization)
+{
+    if (name.empty() || specialization.empty())
+        return false;
+
+    if (name.find_first_of("|\r\n") != string::npos ||
+        specialization.find_first_of("|\r\n") != string::npos)
+        return false;
+
+    ifstream input("web_doctors.txt");
+    string line;
+    int count = 0;
+
+    while (getline(input, line))
+        count++;
+
+    input.close();
+
+    stringstream id;
+    id << "D" << count + 1;
+
+    Doctor doctor(id.str(), name, specialization);
+
+    ofstream file("web_doctors.txt", ios::app);
+
+    if (!file)
+        return false;
+
+    file << doctor.record() << endl;
+    file.close();
+
+    return !file.fail();
+}
+
+string getAppointments()
+{
+    ifstream file("web_appointments.txt");
+    string line, result;
+
+    while (getline(file, line))
+    {
+        result += line + "\n";
+    }
+
+    return result;
+}
+
+bool addAppointment(string patientName,
+                    string doctorName,
+                    string date,
+                    string time)
+{
+    if (patientName.empty() || doctorName.empty() ||
+        date.empty() || time.empty())
+        return false;
+
+    string fields = patientName + doctorName + date + time;
+
+    if (fields.find_first_of("|\r\n") != string::npos)
+        return false;
+
+    ifstream input("web_appointments.txt");
+
+    string line;
+    int count = 0;
+
+    while (getline(input, line))
+        count++;
+
+    input.close();
+
+    stringstream id;
+    id << "A" << count + 1;
+
+    Appointment appointment(id.str(),
+                            patientName,
+                            doctorName,
+                            date,
+                            time);
+
+    ofstream file("web_appointments.txt", ios::app);
+
+    if (!file)
+        return false;
+
+    file << appointment.record() << endl;
+
+    file.close();
+
+    return !file.fail();
+}
+    
+string getBills()
+{
+    ifstream file("web_bills.txt");
+    string line, result;
+
+    while (getline(file, line))
+    {
+        result += line + "\n";
+    }
+
+    return result;
+}
+
+bool addBill(string patientName,
+             double consultationFee,
+             double testCharges,
+             double medicineCharges)
+{
+    if (patientName.empty())
+        return false;
+
+    if (patientName.find_first_of("|\r\n") != string::npos)
+        return false;
+
+    if (consultationFee < 0 ||
+        testCharges < 0 ||
+        medicineCharges < 0)
+        return false;
+
+    ifstream input("web_bills.txt");
+
+    string line;
+    int count = 0;
+
+    while (getline(input, line))
+        count++;
+
+    input.close();
+
+    stringstream id;
+    id << "B" << count + 1;
+
+    Bill bill(id.str(),
+              patientName,
+              consultationFee,
+              testCharges,
+              medicineCharges);
+
+    ofstream file("web_bills.txt", ios::app);
+
+    if (!file)
+        return false;
+
+    file << bill.record() << endl;
+
+    file.close();
+
+    return !file.fail();
+}
+
+string getMedicalRecords()
+{
+    ifstream file("web_medical_records.txt");
+    string line, result;
+
+    while (getline(file, line))
+    {
+        result += line + "\n";
+    }
+
+    return result;
+}
+
+bool addMedicalRecord(string patientName,
+                      string diagnosis,
+                      string treatment,
+                      string medicines)
+{
+    if (patientName.empty() || diagnosis.empty() ||
+        treatment.empty() || medicines.empty())
+        return false;
+
+    string fields = patientName + diagnosis +
+                    treatment + medicines;
+
+    if (fields.find_first_of("|\r\n") != string::npos)
+        return false;
+
+    ifstream input("web_medical_records.txt");
+
+    string line;
+    int count = 0;
+
+    while (getline(input, line))
+        count++;
+
+    input.close();
+
+    stringstream id;
+    id << "MR" << count + 1;
+
+    MedicalRecord record(id.str(),
+                         patientName,
+                         diagnosis,
+                         treatment,
+                         medicines);
+
+    ofstream file("web_medical_records.txt", ios::app);
+
+    if (!file)
+        return false;
+
+    file << record.record() << endl;
+
+    file.close();
+
+    return !file.fail();
+}
+
     string getPatients()
     {
         ifstream file("web_patients.txt");
@@ -239,6 +585,285 @@ int main()
                     "application/javascript",
                     readFile("../frontend/script.js"));
         }
+        
+else if (method == "GET" && route == "/doctors")
+{
+    respond(client, "200 OK",
+            "text/plain; charset=utf-8",
+            hospital.getDoctors());
+}
+
+else if (method == "POST" && route == "/addDoctor")
+{
+    size_t pos = request.find("Content-Length:");
+    int length = 0;
+
+    if (pos != string::npos && pos < headerEnd)
+        length = atoi(request.c_str() + pos + 15);
+
+    if (length <= 0 || length > 4096)
+    {
+        respond(client, "400 Bad Request",
+                "text/plain", "Invalid request");
+
+        closesocket(client);
+        continue;
+    }
+
+    string body = request.substr(headerEnd + 4);
+
+    while (body.size() < (size_t)length)
+    {
+        int n = recv(client, buffer, sizeof(buffer), 0);
+
+        if (n <= 0)
+            break;
+
+        body.append(buffer, n);
+    }
+
+    if (body.size() < (size_t)length)
+    {
+        respond(client, "400 Bad Request",
+                "text/plain", "Incomplete request");
+
+        closesocket(client);
+        continue;
+    }
+
+    body.resize(length);
+
+    size_t split = body.find('|');
+
+    if (split != string::npos &&
+        hospital.addDoctor(
+            body.substr(0, split),
+            body.substr(split + 1)))
+    {
+        respond(client, "200 OK",
+                "text/plain", "Doctor Saved");
+    }
+    else
+    {
+        respond(client, "400 Bad Request",
+                "text/plain", "Unable to save doctor");
+    }
+}       
+else if (method == "GET" && route == "/appointments")
+{
+    respond(client, "200 OK",
+            "text/plain; charset=utf-8",
+            hospital.getAppointments());
+}
+
+else if (method == "POST" && route == "/addAppointment")
+{
+    size_t pos = request.find("Content-Length:");
+    int length = 0;
+
+    if (pos != string::npos && pos < headerEnd)
+        length = atoi(request.c_str() + pos + 15);
+
+    if (length <= 0 || length > 4096)
+    {
+        respond(client, "400 Bad Request",
+                "text/plain", "Invalid request");
+
+        closesocket(client);
+        continue;
+    }
+
+    string body = request.substr(headerEnd + 4);
+
+    while (body.size() < (size_t)length)
+    {
+        int n = recv(client, buffer, sizeof(buffer), 0);
+
+        if (n <= 0)
+            break;
+
+        body.append(buffer, n);
+    }
+
+    if (body.size() < (size_t)length)
+    {
+        respond(client, "400 Bad Request",
+                "text/plain", "Incomplete request");
+
+        closesocket(client);
+        continue;
+    }
+
+    body.resize(length);
+
+    stringstream ss(body);
+
+    string patient, doctor, date, time;
+
+    getline(ss, patient, '|');
+    getline(ss, doctor, '|');
+    getline(ss, date, '|');
+    getline(ss, time);
+
+    if (hospital.addAppointment(patient, doctor, date, time))
+    {
+        respond(client, "200 OK",
+                "text/plain", "Appointment Booked");
+    }
+    else
+    {
+        respond(client, "400 Bad Request",
+                "text/plain", "Booking Failed");
+    }
+}
+    
+else if (method == "GET" && route == "/bills")
+{
+    respond(client, "200 OK",
+            "text/plain; charset=utf-8",
+            hospital.getBills());
+}
+
+else if (method == "POST" && route == "/addBill")
+{
+    size_t pos = request.find("Content-Length:");
+    int length = 0;
+
+    if (pos != string::npos && pos < headerEnd)
+        length = atoi(request.c_str() + pos + 15);
+
+    if (length <= 0 || length > 4096)
+    {
+        respond(client, "400 Bad Request",
+                "text/plain", "Invalid request");
+
+        closesocket(client);
+        continue;
+    }
+
+    string body = request.substr(headerEnd + 4);
+
+    while (body.size() < (size_t)length)
+    {
+        int n = recv(client, buffer, sizeof(buffer), 0);
+
+        if (n <= 0)
+            break;
+
+        body.append(buffer, n);
+    }
+
+    if (body.size() < (size_t)length)
+    {
+        respond(client, "400 Bad Request",
+                "text/plain", "Incomplete request");
+
+        closesocket(client);
+        continue;
+    }
+
+    body.resize(length);
+
+    stringstream ss(body);
+
+    string patient, consultation, tests, medicines;
+
+    getline(ss, patient, '|');
+    getline(ss, consultation, '|');
+    getline(ss, tests, '|');
+    getline(ss, medicines);
+
+    stringstream c(consultation);
+    stringstream t(tests);
+    stringstream m(medicines);
+
+    double consultationFee, testCharges, medicineCharges;
+    char extra;
+
+    if ((c >> consultationFee) && !(c >> extra) &&
+        (t >> testCharges) && !(t >> extra) &&
+        (m >> medicineCharges) && !(m >> extra) &&
+        hospital.addBill(patient, consultationFee,
+                         testCharges, medicineCharges))
+    {
+        respond(client, "200 OK",
+                "text/plain", "Bill Generated");
+    }
+    else
+    {
+        respond(client, "400 Bad Request",
+                "text/plain", "Billing Failed");
+    }
+}
+
+else if (method == "GET" && route == "/medicalRecords")
+{
+    respond(client, "200 OK",
+            "text/plain; charset=utf-8",
+            hospital.getMedicalRecords());
+}
+
+else if (method == "POST" && route == "/addMedicalRecord")
+{
+    size_t pos = request.find("Content-Length:");
+    int length = 0;
+
+    if (pos != string::npos && pos < headerEnd)
+        length = atoi(request.c_str() + pos + 15);
+
+    if (length <= 0 || length > 4096)
+    {
+        respond(client, "400 Bad Request",
+                "text/plain", "Invalid request");
+
+        closesocket(client);
+        continue;
+    }
+
+    string body = request.substr(headerEnd + 4);
+
+    while (body.size() < (size_t)length)
+    {
+        int n = recv(client, buffer, sizeof(buffer), 0);
+
+        if (n <= 0)
+            break;
+
+        body.append(buffer, n);
+    }
+
+    if (body.size() < (size_t)length)
+    {
+        respond(client, "400 Bad Request",
+                "text/plain", "Incomplete request");
+
+        closesocket(client);
+        continue;
+    }
+
+    body.resize(length);
+
+    stringstream ss(body);
+
+    string patient, diagnosis, treatment, medicines;
+
+    getline(ss, patient, '|');
+    getline(ss, diagnosis, '|');
+    getline(ss, treatment, '|');
+    getline(ss, medicines);
+
+    if (hospital.addMedicalRecord(patient, diagnosis,
+                                  treatment, medicines))
+    {
+        respond(client, "200 OK",
+                "text/plain", "Medical Record Saved");
+    }
+    else
+    {
+        respond(client, "400 Bad Request",
+                "text/plain", "Unable to save record");
+    }
+}
 
         else if (method == "GET" && route == "/patients")
         {

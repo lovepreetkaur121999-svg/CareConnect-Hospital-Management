@@ -24,10 +24,11 @@
         <a href="#doctors">Doctors</a>
         <a href="#appointments">Appointments</a>
         <a href="#billing">Billing</a>
+        <a href="#medicalRecords">Medical Records</a>
+        <a href="#reports">Reports</a>
     </nav>
 
-    <main>
-
+ <main>
         <div class="welcome">
             <h2>Welcome to CareConnect</h2>
             <p>Manage hospital activities in one place.</p>
@@ -42,12 +43,12 @@
 
             <div class="card">
                 <h3>Total Doctors</h3>
-                <h2>15</h2>
+                <h3 id="doctorCount">0</h3>
             </div>
 
             <div class="card">
                 <h3>Appointments</h3>
-                <h2>32</h2>
+                <h3 id="appointmentCount">0</h3>
             </div>
 
         </div>
@@ -82,26 +83,176 @@
             </table>
         </div>
 
-        <div class="section" id="doctors">
-            <h2>Doctor Management</h2>
-            <p>Doctor information and departments will be managed here.</p>
-        </div>
+        
+<div class="section" id="doctors">
 
-        <div class="section" id="appointments">
-            <h2>Appointment Management</h2>
-            <p>Patient appointment booking will be available here.</p>
-        </div>
+    <h2>Doctor Management</h2>
 
-        <div class="section" id="billing">
-            <h2>Billing Management</h2>
-            <p>Hospital billing records will be managed here.</p>
-        </div>
+    <p>Manage doctor registration and specializations.</p>
 
-    </main>
+    <button onclick="addDoctor()">Add New Doctor</button>
 
-    <footer>
-        <p>CareConnect Hospital Management System | Student Project</p>
-    </footer>
+    <table>
+        <thead>
+            <tr>
+                <th>Doctor ID</th>
+                <th>Doctor Name</th>
+                <th>Specialization</th>
+            </tr>
+        </thead>
+
+        <tbody id="doctorTable"></tbody>
+    </table>
+
+</div>
+
+
+        
+<div class="section" id="appointments">
+
+    <h2>Appointment Management</h2>
+
+    <p>Book and manage patient appointments.</p>
+
+    <label>Patient Name:</label>
+    <input type="text" id="appointmentPatient">
+
+    <label>Doctor Name:</label>
+    <input type="text" id="appointmentDoctor">
+
+    <label>Appointment Date:</label>
+    <input type="date" id="appointmentDate">
+
+    <label>Appointment Time:</label>
+    <input type="time" id="appointmentTime">
+
+    <button onclick="addAppointment()">
+        Book Appointment
+    </button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Appointment ID</th>
+                <th>Patient Name</th>
+                <th>Doctor Name</th>
+                <th>Date</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+
+        <tbody id="appointmentTable"></tbody>
+    </table>
+
+</div>
+
+
+        
+<div class="section" id="billing">
+
+    <h2>Billing Management</h2>
+
+    <p>Generate and manage patient bills.</p>
+
+    <label>Patient Name:</label>
+    <input type="text" id="billPatient">
+
+    <label>Consultation Fee:</label>
+    <input type="number" id="consultationFee" min="0" step="0.01">
+
+    <label>Test Charges:</label>
+    <input type="number" id="testCharges" min="0" step="0.01">
+
+    <label>Medicine Charges:</label>
+    <input type="number" id="medicineCharges" min="0" step="0.01">
+
+    <button onclick="addBill()">
+        Generate Bill
+    </button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Bill ID</th>
+                <th>Patient Name</th>
+                <th>Consultation</th>
+                <th>Tests</th>
+                <th>Medicines</th>
+                <th>Total Amount</th>
+            </tr>
+        </thead>
+
+        <tbody id="billTable"></tbody>
+    </table>
+
+</div>
+
+
+<div class="section" id="medicalRecords">
+
+    <h2>Medical Records Management</h2>
+
+    <p>Manage patient medical history and treatment records.</p>
+
+    <label>Patient Name:</label>
+    <input type="text" id="recordPatient">
+
+    <label>Diagnosis:</label>
+    <input type="text" id="recordDiagnosis">
+
+    <label>Treatment:</label>
+    <input type="text" id="recordTreatment">
+
+    <label>Prescribed Medicines:</label>
+    <input type="text" id="recordMedicines">
+
+    <button onclick="addMedicalRecord()">
+        Save Medical Record
+    </button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Record ID</th>
+                <th>Patient Name</th>
+                <th>Diagnosis</th>
+                <th>Treatment</th>
+                <th>Medicines</th>
+            </tr>
+        </thead>
+
+        <tbody id="medicalRecordTable"></tbody>
+    </table>
+
+</div>
+    
+<div class="section" id="reports">
+
+    <h2>Hospital Reports</h2>
+
+    <p>Download hospital records in CSV format.</p>
+
+    <button onclick="downloadReport('patients')">
+        Download Patient Report
+    </button>
+
+    <button onclick="downloadReport('doctors')">
+        Download Doctor Report
+    </button>
+
+    <button onclick="downloadReport('appointments')">
+        Download Appointment Report
+    </button>
+
+    <button onclick="downloadReport('bills')">
+        Download Billing Report
+    </button>
+
+    <button onclick="downloadReport('medicalRecords')">
+        Download Medical Report
+    </button>
+
+</div>
 
     <script src="script.js"></script>
 
