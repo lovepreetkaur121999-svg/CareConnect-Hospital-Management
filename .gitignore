@@ -1,0 +1,5 @@
+*.exe
+backend/*.txt
+backend/*.csv
+backend/server,cpp.cpp
+data/
