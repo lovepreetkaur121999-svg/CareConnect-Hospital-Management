@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareConnect Hospital Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <header>
+        <h1>CareConnect</h1>
+        <p>Hospital Management System</p>
+    </header>
+
+    <nav>
+        <a href="#">Dashboard</a>
+        <a href="#patients">Patients</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#appointments">Appointments</a>
+        <a href="#billing">Billing</a>
+    </nav>
+
+    <main>
+
+        <div class="welcome">
+            <h2>Welcome to CareConnect</h2>
+            <p>Manage hospital activities in one place.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Patients</h3>
+                <h2 id="patientCount">120</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Doctors</h3>
+                <h2>15</h2>
+            </div>
+
+            <div class="card">
+                <h3>Appointments</h3>
+                <h2>32</h2>
+            </div>
+
+        </div>
+
+        <div class="section" id="patients">
+            <h2>Patient Management</h2>
+            <p>Manage patient registration and information.</p>
+
+            <button onclick="addPatient()">Add New Patient</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+
+                <tbody id="patientTable">
+                    <tr>
+                        <td>P001</td>
+                        <td>Rahul Sharma</td>
+                        <td>General Medicine</td>
+                    </tr>
+                    <tr>
+                        <td>P002</td>
+                        <td>Priya Singh</td>
+                        <td>Cardiology</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section" id="doctors">
+            <h2>Doctor Management</h2>
+            <p>Doctor information and departments will be managed here.</p>
+        </div>
+
+        <div class="section" id="appointments">
+            <h2>Appointment Management</h2>
+            <p>Patient appointment booking will be available here.</p>
+        </div>
+
+        <div class="section" id="billing">
+            <h2>Billing Management</h2>
+            <p>Hospital billing records will be managed here.</p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>CareConnect Hospital Management System | Student Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
